@@ -51,9 +51,12 @@ class SupportContentTests(unittest.TestCase):
         from donate.content import CONTENT
         root = Path(feedback.__file__).parent
         manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
-        self.assertEqual((manifest['version'], CONTENT['schemaVersion']), ('2.0.0', 2))
+        self.assertEqual((manifest['version'], CONTENT['schemaVersion']), ('2.0.2', 2))
         self.assertEqual([s['id'] for s in CONTENT['socials']], ['discord', 'reddit', 'github', 'linkedin', 'website'])
-        self.assertEqual(len(CONTENT['platforms']), 3)
+        self.assertEqual(CONTENT['socials'][0]['url'], 'https://discord.gg/m8VUNWU3PP')
+        self.assertEqual([p['id'] for p in CONTENT['platforms']], ['github', 'buymeacoffee'])
+        self.assertNotIn('paypal', json.dumps(CONTENT).lower())
+        self.assertFalse((root / 'assets' / 'paypal.svg').exists())
         for item in CONTENT['socials'] + CONTENT['platforms']:
             self.assertTrue(item['url'].startswith('https://'))
             self.assertTrue((root / item['icon']).is_file(), item['icon'])

@@ -28,8 +28,7 @@ QLineEdit, QTextEdit { background-color: #1a120d; color: #f1e5ce;
 
 # Brand colours for the support platforms: (button style, icon tint).
 _PLATFORM_STYLES = {'github': ('background: #24292f; color: white;', None),
-                    'buymeacoffee': ('background: #ffdd00; color: #111;', None),
-                    'paypal': ('background: #ffc439; color: #003087;', '#003087')}
+                    'buymeacoffee': ('background: #ffdd00; color: #111;', None)}
 
 
 def _frame(dialog, identity, title):

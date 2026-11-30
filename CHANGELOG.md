@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+
+- The Discord button in the About / Support panel uses the new invite link. The old invite had expired.
+- PayPal removed from the support options. GitHub Sponsors and Buy Me a Coffee remain.
+
 ## 0.3.4
 
 - When the startup check finds a newer version, the app now asks whether to download it and restart. Nothing installs unless you choose it; "Later" asks again the next time the app starts.
